@@ -1,0 +1,708 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0773B9D544BCCFDD02721AEC /* LoopbackTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6FBC8B87151166784A2C285D /* LoopbackTests.swift */; };
+		0960656192D568DE6B29D95F /* Files.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36427E7F15D1EC6FC58988B3 /* Files.swift */; };
+		0ACB60873F6EBB8663B27835 /* Flow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 54CDD4CD983DF84F0F41336C /* Flow.swift */; };
+		101722EDF288E8BC0D1CC601 /* Movement.swift in Sources */ = {isa = PBXBuildFile; fileRef = 02175A36649261689D129EFC /* Movement.swift */; };
+		1962C6FAFFC012666A597B38 /* Import.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D829CCFC1D03FF01CDDEBF3 /* Import.swift */; };
+		1A8973F4BCFF62846ACA61E4 /* StorageTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 149C3BF35AFE98F549541743 /* StorageTests.swift */; };
+		1D096973E6FA06DCD7ED2C84 /* Design.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB5EABAD5C6C0B87F643C319 /* Design.swift */; };
+		1DA966E8CC207C8D2767B8C3 /* Information.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8B52FEBFC3FF4D76C781E12 /* Information.swift */; };
+		341B70695EF8EABA7C85304B /* Review.swift in Sources */ = {isa = PBXBuildFile; fileRef = A49791E6C9667FAA044A63B4 /* Review.swift */; };
+		3D984A6D6E6F45C4EE9A7132 /* Export.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABD566A4E55734AE15581A19 /* Export.swift */; };
+		3F62F5D949E784861AF9206B /* Storage.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD2668366A9A39F2C4407AD4 /* Storage.swift */; };
+		3FC3FA269FEC4E2C400A9B83 /* StorageSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1DE71C2CB6DC0F4C38D1B37 /* StorageSettings.swift */; };
+		49F65BB74368D61609712C11 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = C8F40EBC5B368AE59E495158 /* Assets.xcassets */; };
+		621C3571D74478A09E356D0B /* MovementTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 558492AD25B1450C64BCAA5C /* MovementTests.swift */; };
+		6A3007D648BC870A7D16F062 /* ScanFixture.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C2E837E9FAE15B61CAE2DE0 /* ScanFixture.swift */; };
+		79BF236853DB1884E2DF6466 /* FieldTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F14706A85DDD2A9C412D85C /* FieldTests.swift */; };
+		7C1879C19778D9AD6920AC34 /* Range.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8111BEA7CAF2BB96702632E /* Range.swift */; };
+		7FD9181E31F6E195004D9CA0 /* PairServer.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC3977A4B99BA2F60122F5C2 /* PairServer.swift */; };
+		92716C36ED95DBDC868D629A /* ArchiveUpload.swift in Sources */ = {isa = PBXBuildFile; fileRef = 574D79EB2CDE23EFB994F6D6 /* ArchiveUpload.swift */; };
+		92CB7B218779407BD4461507 /* ExportTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 137B8E8D9631C19764ABD8EE /* ExportTests.swift */; };
+		94412FE073697DB08C746C97 /* Configuration.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F5B3B0ABDFFADF4ADB501DB /* Configuration.swift */; };
+		94D0A22F1E01E3E0A5F7A573 /* SignedRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F5CD83CB6B55A2C4E783BBF /* SignedRequest.swift */; };
+		9BBB8106F72FEAD4115746C9 /* Servers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F4851FA3E1B868678641E3D /* Servers.swift */; };
+		A025A8C19814F8CCC07EEA9B /* FITSwiftSDK in Frameworks */ = {isa = PBXBuildFile; productRef = 8CA1E73D68FF68E8C3F4B761 /* FITSwiftSDK */; };
+		A3063DD8410C4A8ABF6EB262 /* ProvisioningTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41DDDCED1DCD7BBD4F4EC912 /* ProvisioningTests.swift */; };
+		A989C60F7F5714A8FCF58E04 /* Home.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7D952FD8F025F1371C16E3D /* Home.swift */; };
+		AD5A58295D42EE8A84CB9356 /* CompressionMode.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED5329E65068F6CB42E5AB06 /* CompressionMode.swift */; };
+		B82152AAA3BBCFE2EE64CCC1 /* TransferTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7717086C0A066B3EA7E9637B /* TransferTests.swift */; };
+		B960C922EA5AE755AB693A55 /* ZipArchive in Frameworks */ = {isa = PBXBuildFile; productRef = 9D981399943E351364BA1900 /* ZipArchive */; };
+		BBEF0C77F4703E5001DA9DEE /* Provisioning.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2D7742D0E4B96A3F34D250C /* Provisioning.swift */; };
+		C97BF9F893CEA15545B1C8DF /* HistorySettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = EB71441B36505217DF1C42E8 /* HistorySettings.swift */; };
+		CA79BD771FD139E68236AB89 /* PairingKeys.plist in Resources */ = {isa = PBXBuildFile; fileRef = 1250974AF17EB6E140C6E8EE /* PairingKeys.plist */; };
+		DF29F43ACDF8297E71EFF5BE /* ClientTLS.swift in Sources */ = {isa = PBXBuildFile; fileRef = 096FD8B88F8FA61009F887CD /* ClientTLS.swift */; };
+		E886789926E959552E601C88 /* Delivery.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC7D59C21282AB38EA82F8E3 /* Delivery.swift */; };
+		EE69BF1E32D0766CA6EE1BCF /* PRIVACY.md in Resources */ = {isa = PBXBuildFile; fileRef = D99C4B5D00FD970CAA0ACC71 /* PRIVACY.md */; };
+		F2D6AC53D11C3814C5FF2E2B /* RecentWorkouts.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD454276358501C5E278EC1E /* RecentWorkouts.swift */; };
+		F8B7CB134B57B016C72AF4E9 /* Health.swift in Sources */ = {isa = PBXBuildFile; fileRef = 47F57B89949A90E18DC73C4C /* Health.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		322D2DC4A9FC8A010FE88372 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A0603D28DB4B0B68593F9F2F /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C78F7878F0648AD4A2539138;
+			remoteInfo = SendMyHealth;
+		};
+		9CF4DFC7D6257269750DC1D2 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A0603D28DB4B0B68593F9F2F /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C78F7878F0648AD4A2539138;
+			remoteInfo = SendMyHealth;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		02175A36649261689D129EFC /* Movement.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Movement.swift; sourceTree = "<group>"; };
+		096FD8B88F8FA61009F887CD /* ClientTLS.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClientTLS.swift; sourceTree = "<group>"; };
+		1250974AF17EB6E140C6E8EE /* PairingKeys.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = PairingKeys.plist; sourceTree = "<group>"; };
+		137B8E8D9631C19764ABD8EE /* ExportTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExportTests.swift; sourceTree = "<group>"; };
+		149C3BF35AFE98F549541743 /* StorageTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StorageTests.swift; sourceTree = "<group>"; };
+		1F4851FA3E1B868678641E3D /* Servers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Servers.swift; sourceTree = "<group>"; };
+		237E2DCC3F36CF8267E92345 /* UITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = UITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		2F5CD83CB6B55A2C4E783BBF /* SignedRequest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignedRequest.swift; sourceTree = "<group>"; };
+		36427E7F15D1EC6FC58988B3 /* Files.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Files.swift; sourceTree = "<group>"; };
+		41DDDCED1DCD7BBD4F4EC912 /* ProvisioningTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProvisioningTests.swift; sourceTree = "<group>"; };
+		47F57B89949A90E18DC73C4C /* Health.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Health.swift; sourceTree = "<group>"; };
+		4F14706A85DDD2A9C412D85C /* FieldTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FieldTests.swift; sourceTree = "<group>"; };
+		4F5B3B0ABDFFADF4ADB501DB /* Configuration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Configuration.swift; sourceTree = "<group>"; };
+		54CDD4CD983DF84F0F41336C /* Flow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Flow.swift; sourceTree = "<group>"; };
+		558492AD25B1450C64BCAA5C /* MovementTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MovementTests.swift; sourceTree = "<group>"; };
+		574D79EB2CDE23EFB994F6D6 /* ArchiveUpload.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArchiveUpload.swift; sourceTree = "<group>"; };
+		6FBC8B87151166784A2C285D /* LoopbackTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoopbackTests.swift; sourceTree = "<group>"; };
+		7717086C0A066B3EA7E9637B /* TransferTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TransferTests.swift; sourceTree = "<group>"; };
+		7C2E837E9FAE15B61CAE2DE0 /* ScanFixture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScanFixture.swift; sourceTree = "<group>"; };
+		8D829CCFC1D03FF01CDDEBF3 /* Import.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Import.swift; sourceTree = "<group>"; };
+		A49791E6C9667FAA044A63B4 /* Review.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Review.swift; sourceTree = "<group>"; };
+		ABD566A4E55734AE15581A19 /* Export.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Export.swift; sourceTree = "<group>"; };
+		B5FDE4A3244687BD5B42C67A /* Health.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Health.entitlements; sourceTree = "<group>"; };
+		BB5EABAD5C6C0B87F643C319 /* Design.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Design.swift; sourceTree = "<group>"; };
+		C1DE71C2CB6DC0F4C38D1B37 /* StorageSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StorageSettings.swift; sourceTree = "<group>"; };
+		C2D7742D0E4B96A3F34D250C /* Provisioning.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Provisioning.swift; sourceTree = "<group>"; };
+		C8111BEA7CAF2BB96702632E /* Range.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Range.swift; sourceTree = "<group>"; };
+		C8F40EBC5B368AE59E495158 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		CD454276358501C5E278EC1E /* RecentWorkouts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecentWorkouts.swift; sourceTree = "<group>"; };
+		D99C4B5D00FD970CAA0ACC71 /* PRIVACY.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = PRIVACY.md; sourceTree = "<group>"; };
+		DC7D59C21282AB38EA82F8E3 /* Delivery.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Delivery.swift; sourceTree = "<group>"; };
+		DD2668366A9A39F2C4407AD4 /* Storage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Storage.swift; sourceTree = "<group>"; };
+		E8FBB7324B81D054282182FD /* Tests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = Tests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		EB71441B36505217DF1C42E8 /* HistorySettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistorySettings.swift; sourceTree = "<group>"; };
+		ED5329E65068F6CB42E5AB06 /* CompressionMode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompressionMode.swift; sourceTree = "<group>"; };
+		F7D952FD8F025F1371C16E3D /* Home.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Home.swift; sourceTree = "<group>"; };
+		F8B52FEBFC3FF4D76C781E12 /* Information.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Information.swift; sourceTree = "<group>"; };
+		FB896DAC7FBB45A2564A460F /* SendMyHealth.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = SendMyHealth.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		FC3977A4B99BA2F60122F5C2 /* PairServer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PairServer.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		17CD52E984C9B32E57CD74F9 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A025A8C19814F8CCC07EEA9B /* FITSwiftSDK in Frameworks */,
+				B960C922EA5AE755AB693A55 /* ZipArchive in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		2172498A4C32EFB488880266 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				574D79EB2CDE23EFB994F6D6 /* ArchiveUpload.swift */,
+				C8F40EBC5B368AE59E495158 /* Assets.xcassets */,
+				096FD8B88F8FA61009F887CD /* ClientTLS.swift */,
+				ED5329E65068F6CB42E5AB06 /* CompressionMode.swift */,
+				4F5B3B0ABDFFADF4ADB501DB /* Configuration.swift */,
+				DC7D59C21282AB38EA82F8E3 /* Delivery.swift */,
+				BB5EABAD5C6C0B87F643C319 /* Design.swift */,
+				B5FDE4A3244687BD5B42C67A /* Health.entitlements */,
+				47F57B89949A90E18DC73C4C /* Health.swift */,
+				EB71441B36505217DF1C42E8 /* HistorySettings.swift */,
+				F7D952FD8F025F1371C16E3D /* Home.swift */,
+				F8B52FEBFC3FF4D76C781E12 /* Information.swift */,
+				02175A36649261689D129EFC /* Movement.swift */,
+				1250974AF17EB6E140C6E8EE /* PairingKeys.plist */,
+				FC3977A4B99BA2F60122F5C2 /* PairServer.swift */,
+				D99C4B5D00FD970CAA0ACC71 /* PRIVACY.md */,
+				C2D7742D0E4B96A3F34D250C /* Provisioning.swift */,
+				C8111BEA7CAF2BB96702632E /* Range.swift */,
+				CD454276358501C5E278EC1E /* RecentWorkouts.swift */,
+				A49791E6C9667FAA044A63B4 /* Review.swift */,
+				1F4851FA3E1B868678641E3D /* Servers.swift */,
+				2F5CD83CB6B55A2C4E783BBF /* SignedRequest.swift */,
+				DD2668366A9A39F2C4407AD4 /* Storage.swift */,
+				C1DE71C2CB6DC0F4C38D1B37 /* StorageSettings.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		7B9FFA1454907F1F226BAFE0 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				FB896DAC7FBB45A2564A460F /* SendMyHealth.app */,
+				E8FBB7324B81D054282182FD /* Tests.xctest */,
+				237E2DCC3F36CF8267E92345 /* UITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		A450239EFB4D0AD7B29320A2 /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				137B8E8D9631C19764ABD8EE /* ExportTests.swift */,
+				4F14706A85DDD2A9C412D85C /* FieldTests.swift */,
+				6FBC8B87151166784A2C285D /* LoopbackTests.swift */,
+				558492AD25B1450C64BCAA5C /* MovementTests.swift */,
+				41DDDCED1DCD7BBD4F4EC912 /* ProvisioningTests.swift */,
+				149C3BF35AFE98F549541743 /* StorageTests.swift */,
+				7717086C0A066B3EA7E9637B /* TransferTests.swift */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		ACE2A88042BD338D6ABD1B65 /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				ABD566A4E55734AE15581A19 /* Export.swift */,
+				36427E7F15D1EC6FC58988B3 /* Files.swift */,
+				8D829CCFC1D03FF01CDDEBF3 /* Import.swift */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		BC2395A5A45086D6BF8DCD61 /* UITests */ = {
+			isa = PBXGroup;
+			children = (
+				54CDD4CD983DF84F0F41336C /* Flow.swift */,
+				7C2E837E9FAE15B61CAE2DE0 /* ScanFixture.swift */,
+			);
+			path = UITests;
+			sourceTree = "<group>";
+		};
+		DCB6DF3B0A1DB753A8CC9839 = {
+			isa = PBXGroup;
+			children = (
+				2172498A4C32EFB488880266 /* App */,
+				ACE2A88042BD338D6ABD1B65 /* Core */,
+				A450239EFB4D0AD7B29320A2 /* Tests */,
+				BC2395A5A45086D6BF8DCD61 /* UITests */,
+				7B9FFA1454907F1F226BAFE0 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		92A585C601B19CA366779754 /* UITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 09070AD1CA6B8CFF1913AA5A /* Build configuration list for PBXNativeTarget "UITests" */;
+			buildPhases = (
+				526F09570606E5D1970B8D34 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				582C63A1A8D10B02716905B3 /* PBXTargetDependency */,
+			);
+			name = UITests;
+			packageProductDependencies = (
+			);
+			productName = UITests;
+			productReference = 237E2DCC3F36CF8267E92345 /* UITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		C78F7878F0648AD4A2539138 /* SendMyHealth */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 57D7915161D4C05B406D5C35 /* Build configuration list for PBXNativeTarget "SendMyHealth" */;
+			buildPhases = (
+				9E62B53AD2602AA48264C19B /* Sources */,
+				AB4B329B7AAF87F2F8BEAE5D /* Resources */,
+				17CD52E984C9B32E57CD74F9 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = SendMyHealth;
+			packageProductDependencies = (
+				8CA1E73D68FF68E8C3F4B761 /* FITSwiftSDK */,
+				9D981399943E351364BA1900 /* ZipArchive */,
+			);
+			productName = SendMyHealth;
+			productReference = FB896DAC7FBB45A2564A460F /* SendMyHealth.app */;
+			productType = "com.apple.product-type.application";
+		};
+		F14BFFB34E9AC692B4825CEE /* Tests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 78A7536CBA9B14D08EA84FB6 /* Build configuration list for PBXNativeTarget "Tests" */;
+			buildPhases = (
+				4088C7AA3A01AB2F993471FB /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				0214C34123F22A80DC1E7879 /* PBXTargetDependency */,
+			);
+			name = Tests;
+			packageProductDependencies = (
+			);
+			productName = Tests;
+			productReference = E8FBB7324B81D054282182FD /* Tests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A0603D28DB4B0B68593F9F2F /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					92A585C601B19CA366779754 = {
+						TestTargetID = C78F7878F0648AD4A2539138;
+					};
+					C78F7878F0648AD4A2539138 = {
+						SystemCapabilities = {
+							com.apple.HealthKit = {
+								enabled = 1;
+							};
+						};
+					};
+				};
+			};
+			buildConfigurationList = 85962D9C4543A1090792EEFD /* Build configuration list for PBXProject "SendMyHealth" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = DCB6DF3B0A1DB753A8CC9839;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				0A7BF15A558F3BB319668037 /* XCRemoteSwiftPackageReference "fit-swift-sdk" */,
+				6609CFDD132D24DB7126005B /* XCRemoteSwiftPackageReference "ZipArchive" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 7B9FFA1454907F1F226BAFE0 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				C78F7878F0648AD4A2539138 /* SendMyHealth */,
+				F14BFFB34E9AC692B4825CEE /* Tests */,
+				92A585C601B19CA366779754 /* UITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		AB4B329B7AAF87F2F8BEAE5D /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				49F65BB74368D61609712C11 /* Assets.xcassets in Resources */,
+				EE69BF1E32D0766CA6EE1BCF /* PRIVACY.md in Resources */,
+				CA79BD771FD139E68236AB89 /* PairingKeys.plist in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		4088C7AA3A01AB2F993471FB /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				92CB7B218779407BD4461507 /* ExportTests.swift in Sources */,
+				79BF236853DB1884E2DF6466 /* FieldTests.swift in Sources */,
+				0773B9D544BCCFDD02721AEC /* LoopbackTests.swift in Sources */,
+				621C3571D74478A09E356D0B /* MovementTests.swift in Sources */,
+				A3063DD8410C4A8ABF6EB262 /* ProvisioningTests.swift in Sources */,
+				1A8973F4BCFF62846ACA61E4 /* StorageTests.swift in Sources */,
+				B82152AAA3BBCFE2EE64CCC1 /* TransferTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		526F09570606E5D1970B8D34 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0ACB60873F6EBB8663B27835 /* Flow.swift in Sources */,
+				6A3007D648BC870A7D16F062 /* ScanFixture.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9E62B53AD2602AA48264C19B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				92716C36ED95DBDC868D629A /* ArchiveUpload.swift in Sources */,
+				DF29F43ACDF8297E71EFF5BE /* ClientTLS.swift in Sources */,
+				AD5A58295D42EE8A84CB9356 /* CompressionMode.swift in Sources */,
+				94412FE073697DB08C746C97 /* Configuration.swift in Sources */,
+				E886789926E959552E601C88 /* Delivery.swift in Sources */,
+				1D096973E6FA06DCD7ED2C84 /* Design.swift in Sources */,
+				3D984A6D6E6F45C4EE9A7132 /* Export.swift in Sources */,
+				0960656192D568DE6B29D95F /* Files.swift in Sources */,
+				F8B7CB134B57B016C72AF4E9 /* Health.swift in Sources */,
+				C97BF9F893CEA15545B1C8DF /* HistorySettings.swift in Sources */,
+				A989C60F7F5714A8FCF58E04 /* Home.swift in Sources */,
+				1962C6FAFFC012666A597B38 /* Import.swift in Sources */,
+				1DA966E8CC207C8D2767B8C3 /* Information.swift in Sources */,
+				101722EDF288E8BC0D1CC601 /* Movement.swift in Sources */,
+				7FD9181E31F6E195004D9CA0 /* PairServer.swift in Sources */,
+				BBEF0C77F4703E5001DA9DEE /* Provisioning.swift in Sources */,
+				7C1879C19778D9AD6920AC34 /* Range.swift in Sources */,
+				F2D6AC53D11C3814C5FF2E2B /* RecentWorkouts.swift in Sources */,
+				341B70695EF8EABA7C85304B /* Review.swift in Sources */,
+				9BBB8106F72FEAD4115746C9 /* Servers.swift in Sources */,
+				94D0A22F1E01E3E0A5F7A573 /* SignedRequest.swift in Sources */,
+				3F62F5D949E784861AF9206B /* Storage.swift in Sources */,
+				3FC3FA269FEC4E2C400A9B83 /* StorageSettings.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		0214C34123F22A80DC1E7879 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = C78F7878F0648AD4A2539138 /* SendMyHealth */;
+			targetProxy = 322D2DC4A9FC8A010FE88372 /* PBXContainerItemProxy */;
+		};
+		582C63A1A8D10B02716905B3 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = C78F7878F0648AD4A2539138 /* SendMyHealth */;
+			targetProxy = 9CF4DFC7D6257269750DC1D2 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		2F74A10226F0F232C1A6CC18 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = nz.kapo.sendmyhealth.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = SendMyHealth;
+			};
+			name = Debug;
+		};
+		AB9AC16853A6947016EF0EC6 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = nz.kapo.sendmyhealth.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = SendMyHealth;
+			};
+			name = Release;
+		};
+		B0D81016B9C6F41865AC7BFF /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		B1D5E6E2F1FB7B0197DE326C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = nz.kapo.sendmyhealth.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/SendMyHealth.app/SendMyHealth";
+			};
+			name = Release;
+		};
+		C8420EE9F976FF2F7EACC812 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		D458182CFEF719A0C1C74B9E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = App/Health.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_KEY_CFBundleDisplayName = SendMyHealth;
+				INFOPLIST_KEY_NSCameraUsageDescription = "Scan a server setup QR code.";
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "Read workouts and measurements for export.";
+				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "SendMyHealth reads selected records for export and does not write to Apple Health.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = nz.kapo.sendmyhealth;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		D4893DE81723167EA625738F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = App/Health.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_KEY_CFBundleDisplayName = SendMyHealth;
+				INFOPLIST_KEY_NSCameraUsageDescription = "Scan a server setup QR code.";
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "Read workouts and measurements for export.";
+				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "SendMyHealth reads selected records for export and does not write to Apple Health.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = nz.kapo.sendmyhealth;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		DC22DABF078C775D19212507 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = nz.kapo.sendmyhealth.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/SendMyHealth.app/SendMyHealth";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		09070AD1CA6B8CFF1913AA5A /* Build configuration list for PBXNativeTarget "UITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				2F74A10226F0F232C1A6CC18 /* Debug */,
+				AB9AC16853A6947016EF0EC6 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		57D7915161D4C05B406D5C35 /* Build configuration list for PBXNativeTarget "SendMyHealth" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D4893DE81723167EA625738F /* Debug */,
+				D458182CFEF719A0C1C74B9E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		78A7536CBA9B14D08EA84FB6 /* Build configuration list for PBXNativeTarget "Tests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DC22DABF078C775D19212507 /* Debug */,
+				B1D5E6E2F1FB7B0197DE326C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		85962D9C4543A1090792EEFD /* Build configuration list for PBXProject "SendMyHealth" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B0D81016B9C6F41865AC7BFF /* Debug */,
+				C8420EE9F976FF2F7EACC812 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		0A7BF15A558F3BB319668037 /* XCRemoteSwiftPackageReference "fit-swift-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/garmin/fit-swift-sdk.git";
+			requirement = {
+				kind = exactVersion;
+				version = 21.225.0;
+			};
+		};
+		6609CFDD132D24DB7126005B /* XCRemoteSwiftPackageReference "ZipArchive" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/ZipArchive/ZipArchive.git";
+			requirement = {
+				kind = exactVersion;
+				version = 2.6.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		8CA1E73D68FF68E8C3F4B761 /* FITSwiftSDK */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 0A7BF15A558F3BB319668037 /* XCRemoteSwiftPackageReference "fit-swift-sdk" */;
+			productName = FITSwiftSDK;
+		};
+		9D981399943E351364BA1900 /* ZipArchive */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 6609CFDD132D24DB7126005B /* XCRemoteSwiftPackageReference "ZipArchive" */;
+			productName = ZipArchive;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = A0603D28DB4B0B68593F9F2F /* Project object */;
+}
