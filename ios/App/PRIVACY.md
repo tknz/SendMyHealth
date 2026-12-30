@@ -2,7 +2,9 @@
 
 30 December 2026
 
-You can use SendMyHealth without an account or a server. I don’t receive a copy of your workouts, health records or files when you use the app. There are no ads or third-party analytics in the app.
+SendMyHealth only sends your health records to destinations you authorise. You can use it without an account or a server. I don’t receive a copy of your workouts, health records or files. The app has no ads or third-party analytics.
+
+SendMyHealth is open source. You can review the code to verify how the app reads, stores and sends your data at https://github.com/tknz/SendMyHealth
 
 ## What the app reads
 
@@ -12,9 +14,13 @@ You can also open a GPX, TCX or FIT file. The app reads it on your phone. Route 
 
 ## Where your records go
 
-Export file creates a temporary ZIP on your phone. You choose where to save or share it. Anyone with an unprotected copy can read it. Password protection leaves the names of files inside the ZIP visible.
+Wherever you select as a destination.
 
-A one-time send goes to the destination you confirm. If you enable automatic sync, the app can send selected records in the background. A server can read the records it receives. WebDAV and S3 uploads use the protection you set for that destination. The password switch on Export only applies to the ZIP you create there.
+When you export a file, the app creates a temporary ZIP on your iPhone. You choose where to save it or who to share it with. Anyone with an unprotected copy can read it. A ZIP password protects the contents but leaves the filenames visible.
+
+For a one-time transfer, you confirm the destination before sending. If you authorise automatic sync, the app can send the categories you selected to that destination in the background. GPS export is off by default.
+
+A webhook receives your records over HTTPS and can read them. For WebDAV and S3, you can protect ZIP files with a password, encrypt the entire file on your iPhone with a recovery key, or use both. The password switch on Export applies only to the ZIP you create there.
 
 Backing up an existing Apple Health ZIP sends the whole file, including any routes and records outside your usual selection. Check the address and who runs the server before uploading.
 
