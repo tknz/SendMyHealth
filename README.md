@@ -18,6 +18,11 @@ Many workout and nutrition apps save data to Apple Health. That makes it a usefu
 
 [Privacy policy](ios/App/PRIVACY.md) · [Support](SUPPORT.md)
 
+## Developer documentation
+
+- [JSON export format and metric catalogue](docs/JSON.md)
+- [Webhook receiver, authentication, QR pairing and archive backup protocol](docs/WEBHOOK.md)
+
 ## Acknowledgement
 
 Inspired by Elijah Murray’s [Actually Free Health Data](https://github.com/elijahmurray/actually-free-health-data).
