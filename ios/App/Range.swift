@@ -37,6 +37,20 @@ struct Choices: View {
   var body: some View {
     Section {
       let allSelected = groups.count == Group.allCases.count
+      if !showGPS {
+        Menu {
+          Button("Workouts only") { groups = [.sessions] }
+          Button("Training and nutrition") { groups = [.sessions, .nutrition] }
+          Button("Sleep and recovery") { groups = [.sleep, .recovery] }
+        } label: {
+          HStack {
+            Text("Presets")
+            Spacer()
+            Image(systemName: "chevron.up.chevron.down").font(.caption).accessibilityHidden(true)
+          }.contentShape(Rectangle())
+        }
+        if !groups.isEmpty && !allSelected { Button("Clear selection") { groups = [] } }
+      }
       Button(allSelected ? "Clear selection" : "Select all") {
         groups = allSelected ? [] : Set(Group.allCases)
       }
@@ -179,7 +193,7 @@ struct RangeExport: View {
   init(nutrition: Bool = false) {
     self.nutrition = nutrition
     _range = State(initialValue: IntervalChoice(days: nutrition ? 5 : 30))
-    _groups = State(initialValue: nutrition ? [.nutrition] : Set(Group.allCases))
+    _groups = State(initialValue: nutrition ? [.nutrition] : [.sessions])
   }
   @State private var gps = false
   @State private var customDates = false
@@ -193,8 +207,11 @@ struct RangeExport: View {
   @State private var stopped = false
   @State private var error: String?
   @State private var stage = ""
+  @State private var sending = false
   private var all: Bool { groups.count == Group.allCases.count }
   private var categories: String {
+    if groups == [.sessions, .nutrition] { return "Training and nutrition" }
+    if groups == [.sleep, .recovery] { return "Sleep and recovery" }
     if groups.count == 1, let group = groups.first { return group.rawValue }
     return all ? "All \(groups.count)" : "\(groups.count) of \(Group.allCases.count)"
   }
@@ -206,7 +223,7 @@ struct RangeExport: View {
     Button {
       prepare()
     } label: {
-      Text(preferences.requirePassword ? "Create encrypted ZIP" : "Create ZIP")
+      Text(preferences.requirePassword ? "Export encrypted file" : "Export file")
         .multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
         .primaryAction()
     }.buttonStyle(.plain).disabled(
@@ -286,7 +303,14 @@ struct RangeExport: View {
       if let receipt {
         Section {
           Label(receipt, systemImage: stopped ? "stop.circle" : "checkmark.circle")
-          DisclosureGroup("\(count.formatted()) records") {
+          if summary.values.contains(0) {
+            Text(
+              "No records for "
+                + summary.filter { $0.value == 0 }.keys.sorted().joined(separator: ", ")
+                + ". Check the dates and read access in Apple Health."
+            ).font(.footnote)
+          }
+          DisclosureGroup("Records by category") {
             ForEach(summary.keys.sorted(), id: \.self) { key in
               LabeledContent(key, value: String(summary[key] ?? 0))
             }
@@ -337,7 +361,6 @@ struct RangeExport: View {
           + " ZIP settings don’t apply.")
     }
     .onDisappear {
-      operation.task?.cancel()
       options = ShareOptions()
     }
     .navigationTitle(nutrition ? "Nutrition" : "Export")
@@ -356,18 +379,21 @@ struct RangeExport: View {
     .sheet(item: $sharing) { file in
       ShareSheet(file: file) { ok in
         if ok {
-          receipt = "Shared ZIP"
+          receipt = "Shared \(count.formatted()) records"
           delivery.record(Receipt(title: "Shared ZIP", detail: "\(count) records"))
         }
         sharing = nil
       }
-    }.message($error)
+    }.message(
+      $error, title: sending ? "Couldn’t send records" : "Couldn’t export file",
+      retry: sending ? nil : { prepare() })
   }
 
   func prepare(_ target: Destination? = nil) {
     guard operation.task == nil, !groups.isEmpty else { return }
     count = 0
-    summary = [:]
+    sending = target != nil
+    summary = Dictionary(uniqueKeysWithValues: groups.map { ($0.rawValue, 0) })
     receipt = nil
     stopped = false
     stage = "Reading Health"
@@ -381,32 +407,31 @@ struct RangeExport: View {
         let password = try target == nil ? options.password(ifRequired: requiresPassword) : nil
         try await Health.shared.request(groups, gps: gps)
         let files = try ExportFiles(target == nil ? contents : .json)
-        for field in groups.flatMap(\.fields).sorted(by: { $0.name < $1.name }) {
-          try await ExportFiles.collect(from: nil as HKQueryAnchor?) { anchor in
-            try await Health.shared.page(
-              field, from: range.start, until: range.until, gps: gps, anchor: anchor)
-          } consume: { batch in
-            try await Task.detached { try files.append(batch) }.value
-            let label = field.name.replacingOccurrences(of: "_", with: " ").capitalized
-            summary[label, default: 0] += batch.count
-            count += batch.count
+        for group in Group.allCases where groups.contains(group) {
+          for field in group.fields {
+            try await ExportFiles.collect(from: nil as HKQueryAnchor?) { anchor in
+              try await Health.shared.page(
+                field, from: range.start, until: range.until, gps: gps, anchor: anchor)
+            } consume: { batch in
+              try await Task.detached { try files.append(batch) }.value
+              summary[group.rawValue, default: 0] += batch.count
+              count += batch.count
+            }
           }
         }
         try await Task.detached { try files.finish() }.value
         guard count > 0 else { throw Issue.noData }
         try Task.checkCancellation()
         if let target, let json = files.json {
-          let handle = try FileHandle(forReadingFrom: json.url)
-          defer { try? handle.close() }
+          let mapped = try Data(contentsOf: json.url, options: .alwaysMapped)
           operation.destination = target.id
           try await delivery.sendOnce(target, total: count, batches: json.packets) { batch in
-            try handle.seek(toOffset: batch.range.lowerBound)
-            guard let data = try handle.read(upToCount: batch.range.count),
-              data.count == batch.range.count
-            else { throw Issue.invalidFile }
-            return Packet(data: data, records: batch.records)
+            let start = Int(batch.range.lowerBound)
+            let end = Int(batch.range.upperBound)
+            guard end <= mapped.count else { throw Issue.invalidFile }
+            return Packet(data: mapped[start..<end], records: batch.records)
           }
-          receipt = "\(target.label) acknowledged \(count) records"
+          receipt = "Sent \(count) records to \(target.label)"
         } else {
           stage = "Compressing"
           let result = try await Task.detached {
@@ -414,6 +439,7 @@ struct RangeExport: View {
           }.value
           try Task.checkCancellation()
           options = ShareOptions()
+          receipt = "Prepared \(count.formatted()) records"
           sharing = result
         }
       } catch is CancellationError {

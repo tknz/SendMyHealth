@@ -12,7 +12,7 @@ You can also open a GPX, TCX or FIT file. The app reads it on your phone. Route 
 
 ## Where your records go
 
-Create ZIP makes a temporary file on your phone. You choose where to save or share it. Anyone with an unprotected copy can read it. Password protection leaves the names of files inside the ZIP visible.
+Export file creates a temporary ZIP on your phone. You choose where to save or share it. Anyone with an unprotected copy can read it. Password protection leaves the names of files inside the ZIP visible.
 
 A one-time send goes to the destination you confirm. If you enable automatic sync, the app can send selected records in the background. A server can read the records it receives. WebDAV and S3 uploads use the protection you set for that destination. The password switch on Export only applies to the ZIP you create there.
 
@@ -21,6 +21,8 @@ Backing up an existing Apple Health ZIP sends the whole file, including any rout
 A destination can see connection details such as your IP address. Its operator controls access, retention and deletion. Removing a destination or changing Health permissions won’t recall a copy you’ve sent.
 
 ## What stays on your phone
+
+For WebDAV and S3 sync, the app keeps the current batch on your phone so an interrupted upload can resume. These files use iPhone file protection and are excluded from backups. They remain until the batch finishes or you delete the destination. Pausing sync keeps the pending batch. If you want to discard it, delete the destination before resuming.
 
 The app stores destination settings, credentials, sync progress and up to 24 recent transfer receipts in the device Keychain. These can persist after uninstalling. Temporary export files are marked for deletion when the app releases them. Keep your own copy of any password you need to open a saved ZIP.
 

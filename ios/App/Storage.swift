@@ -106,7 +106,9 @@ struct Storage: Codable {
     var body: Data
     if let password {
       let file = try Self.archive(data, name: "health.json", password: password)
-      body = try withExtendedLifetime(file) { try Data(contentsOf: file.url) }
+      body = try withExtendedLifetime(file) {
+        try Data(contentsOf: file.url, options: .alwaysMapped)
+      }
       ext = "zip"
     } else {
       try compression.apply(data, to: &request)
@@ -129,6 +131,18 @@ struct Storage: Codable {
     }
     let stamp = Self.stamp(date)
     let name = "\(stamp)-\(id.uuidString.lowercased()).\(ext)"
+    return try uploadRequest(base: base, name: name, body: body, date: date)
+  }
+
+  // A replay uses the original object path but a fresh SigV4 timestamp.
+  func uploadRequest(base: URLRequest, name: String, body: Data, date: Date = .now) throws
+    -> URLRequest
+  {
+    guard let folder = base.url, !name.contains("/"), !name.contains("..") else {
+      throw Issue.invalidServer
+    }
+    var request = base
+    let stamp = Self.stamp(date)
     let url = folder.appendingPathComponent(name)
     request.url = url
     request.httpMethod = "PUT"

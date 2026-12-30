@@ -5,7 +5,7 @@ final class Flow: XCTestCase {
     let app = XCUIApplication()
     app.launch()
     XCTAssertTrue(app.navigationBars["Export"].waitForExistence(timeout: 8))
-    let normalHeight = app.buttons["Create ZIP"].frame.height
+    let normalHeight = app.buttons["Export file"].frame.height
     try app.performAccessibilityAudit(for: [.textClipped])
     app.terminate()
     app.launchArguments += [
@@ -15,7 +15,7 @@ final class Flow: XCTestCase {
     XCTAssertTrue(app.navigationBars["Export"].waitForExistence(timeout: 8))
     capture("Large type")
     try app.performAccessibilityAudit(for: [.dynamicType, .textClipped])
-    let action = app.buttons["Create ZIP"]
+    let action = app.buttons["Export file"]
     for _ in 0..<5 where !action.isHittable { app.swipeUp() }
     XCTAssertTrue(action.isHittable)
     XCTAssertGreaterThan(action.frame.height, normalHeight)
@@ -30,18 +30,23 @@ final class Flow: XCTestCase {
     XCTAssertFalse(app.buttons["sample"].exists)
     let gps = app.switches["Include GPS routes"].firstMatch
     XCTAssertEqual(gps.value as? String, "0")
-    XCTAssertTrue(app.buttons["Create ZIP"].isEnabled)
+    XCTAssertTrue(app.buttons["Export file"].isEnabled)
     capture("Start")
     app.buttons["dates"].tap()
     app.buttons["Last 5 days"].tap()
-    XCTAssertTrue(app.buttons["Create ZIP"].isEnabled)
+    XCTAssertTrue(app.buttons["Export file"].isEnabled)
     let categories = app.buttons["categories"].firstMatch
     categories.tap()
     XCTAssertTrue(app.buttons["Clear selection"].waitForExistence(timeout: 3))
+    app.buttons["Presets"].tap()
+    let preset = app.buttons["Training and nutrition"]
+    XCTAssertTrue(preset.waitForExistence(timeout: 4))
+    preset.tap()
+    XCTAssertTrue(categories.label.contains("Training and nutrition"))
     app.buttons["Clear selection"].tap()
     XCTAssertTrue(app.buttons["Select all"].exists)
-    XCTAssertFalse(app.buttons["Create ZIP"].isEnabled)
-    XCTAssertTrue(app.buttons["Create ZIP"].isHittable)
+    XCTAssertFalse(app.buttons["Export file"].isEnabled)
+    XCTAssertTrue(app.buttons["Export file"].isHittable)
     app.buttons["Select all"].tap()
     capture("Categories")
     categories.tap()
@@ -49,12 +54,12 @@ final class Flow: XCTestCase {
     app.buttons["CSV"].tap()
     let protection = app.switches["Require password"].firstMatch
     protection.switches.firstMatch.tap()
-    XCTAssertFalse(app.buttons["Create encrypted ZIP"].isEnabled)
+    XCTAssertFalse(app.buttons["Export encrypted file"].isEnabled)
     if !app.buttons["nutrition"].isHittable { app.swipeUp() }
     app.buttons["nutrition"].tap()
     XCTAssertTrue(app.navigationBars["Nutrition"].waitForExistence(timeout: 5))
     XCTAssertEqual(app.switches["Require password"].firstMatch.value as? String, "1")
-    XCTAssertFalse(app.buttons["Create encrypted ZIP"].isEnabled)
+    XCTAssertFalse(app.buttons["Export encrypted file"].isEnabled)
     XCTAssertTrue(
       app.buttons["format"].firstMatch.value as? String == "CSV"
         || app.buttons["format"].firstMatch.label.contains("CSV"))
@@ -64,9 +69,10 @@ final class Flow: XCTestCase {
     app.navigationBars.buttons["About"].tap()
     XCTAssertTrue(app.navigationBars["About"].waitForExistence(timeout: 5))
     XCTAssertTrue(app.staticTexts["SendMyHealth"].exists)
-    XCTAssertTrue(app.staticTexts.matching(
-      NSPredicate(format: "label BEGINSWITH %@", "I believe you should always have free access")
-    ).firstMatch.exists)
+    XCTAssertTrue(
+      app.staticTexts.matching(
+        NSPredicate(format: "label BEGINSWITH %@", "I believe you should always have free access")
+      ).firstMatch.exists)
     app.buttons["Privacy policy"].tap()
     XCTAssertTrue(app.staticTexts["What the app reads"].waitForExistence(timeout: 5))
     app.navigationBars.buttons.element(boundBy: 0).tap()

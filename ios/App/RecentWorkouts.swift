@@ -42,7 +42,7 @@ struct RecentWorkout: View {
   var body: some View {
     let activity = workout.activity
     NavigationLink {
-      Review(session: Session(activity: activity, track: track), original: workout)
+      Review(session: Session(activity: activity), original: workout, hasPreview: !track.isEmpty)
     } label: {
       VStack(spacing: 10) {
         let layout =
@@ -72,12 +72,12 @@ struct RecentWorkout: View {
           }
 
         }
-        MovementRow(points: track, workout: workout)
+        MovementRow(points: [], workout: workout)
       }.multilineTextAlignment(.leading).padding(.vertical, 6)
     }
     .buttonStyle(.plain)
     .task(id: workout.uuid) {
-      let points = try? await Health.shared.route(workout)
+      let points = try? await Health.shared.route(workout, preview: true)
       if !Task.isCancelled { track = points ?? [] }
     }
   }

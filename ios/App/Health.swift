@@ -255,28 +255,48 @@ final class Health {
     ).result(for: store)
   }
 
-  func route(_ w: HKWorkout) async throws -> [Fix] {
+  private let previews = NSCache<NSString, NSArray>()
+
+  func route(_ w: HKWorkout, preview: Bool = false) async throws -> [Fix] {
     let query = HKSampleQueryDescriptor(
       predicates: [.workoutRoute(HKQuery.predicateForObjects(from: w))],
       sortDescriptors: [SortDescriptor(\HKWorkoutRoute.startDate)])
     let routes = try await query.result(for: store)
+    guard !routes.isEmpty else { return [] }
+    // Recheck access before any cache hit. New or replaced route samples change the key.
+    let key = routes.map { $0.uuid.uuidString }.joined(separator: "/") as NSString
+    if preview, let cached = previews.object(forKey: key) as? [Fix] { return cached }
+    let stride = preview ? Self.previewStride(routes.reduce(0) { $0 + $1.count }) : 1
     var points: [Fix] = []
+    var sampled = 0
     for (index, route) in routes.enumerated() {
-      let before = points.count
+      var received = 0
       for try await loc in HKWorkoutRouteQueryDescriptor(route).results(for: store) {
         try Task.checkCancellation()
         guard CLLocationCoordinate2DIsValid(loc.coordinate), loc.horizontalAccuracy >= 0 else {
           throw Issue.incomplete
         }
+        received += 1
+        sampled += 1
+        if preview && sampled % stride != 0 && sampled != 1 { continue }
         points.append(
           Fix(
             t: loc.timestamp, lat: loc.coordinate.latitude, lon: loc.coordinate.longitude,
             alt: loc.verticalAccuracy >= 0 ? loc.altitude : nil, segment: index,
             speed: loc.speed >= 0 ? loc.speed : nil, accuracy: loc.horizontalAccuracy))
       }
-      guard points.count - before == route.count else { throw Issue.incomplete }
+      guard received == route.count else { throw Issue.incomplete }
     }
-    return points.sorted { $0.t < $1.t }
+    points.sort { $0.t < $1.t }
+    if preview {
+      previews.countLimit = 12
+      previews.setObject(points as NSArray, forKey: key)
+    }
+    return points
+  }
+
+  static func previewStride(_ count: Int) -> Int {
+    max(1, (count + 510) / 511)
   }
 
   func inspect(

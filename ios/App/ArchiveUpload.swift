@@ -52,7 +52,7 @@ struct ArchiveUpload: View {
           status = ""
         } catch { status = error.localizedDescription }
       }
-      .onDisappear { task?.cancel() }
+
   }
 
   private func format(_ count: Int64) -> String {

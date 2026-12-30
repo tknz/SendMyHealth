@@ -149,3 +149,36 @@ final class StorageTests: XCTestCase {
     XCTAssertFalse(SyncFrequency.weekly.due(after: date, now: date))
   }
 }
+
+extension StorageTests {
+  func testPendingStorageSurvivesRestart() throws {
+    for kind in [StorageKind.s3, .webDAV] {
+      let storage = Storage(kind: kind, user: "sample", secret: "secret", password: password)
+      let destination = Destination(address: folder, storage: storage)
+      let packets = [Packet(data: data, records: 3), Packet(data: data, records: 4)]
+      var batch = try StorageBatch.stage(
+        packets, destination: destination, anchors: ["a": data], routes: nil)
+      defer { batch.remove() }
+      XCTAssertNotEqual(batch.objects[0].name, batch.objects[1].name)
+      batch.next = 1
+      let original = Transfer(acknowledged: 3, batch: batch)
+      let loaded = try JSONDecoder().decode(Transfer.self, from: JSONEncoder().encode(original))
+      let restored = try XCTUnwrap(loaded.batch)
+      XCTAssertEqual(restored.next, 1)
+      XCTAssertEqual(restored.anchors["a"], data)
+      let object = restored.objects[restored.next]
+      let bytes = try Data(contentsOf: restored.directory.appending(path: object.name))
+      let base = try destination.request(body: Data())
+      let first = try storage.uploadRequest(base: base, name: object.name, body: bytes, date: date)
+      let second = try storage.uploadRequest(
+        base: base, name: object.name, body: bytes, date: date.addingTimeInterval(90000))
+      XCTAssertEqual(first.url, second.url)
+      XCTAssertEqual(first.httpBody, second.httpBody)
+      if kind == .s3 {
+        XCTAssertNotEqual(
+          first.value(forHTTPHeaderField: "Authorization"),
+          second.value(forHTTPHeaderField: "Authorization"))
+      }
+    }
+  }
+}

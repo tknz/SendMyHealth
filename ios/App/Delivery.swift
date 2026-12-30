@@ -39,6 +39,17 @@ struct Destination: Codable, Identifiable {
       .sorted { $0.field.name < $1.field.name }
   }
 
+  func fieldsToRead(_ changed: Set<String>?) -> [(field: Field, start: Date)] {
+    guard let changed else { return syncFields }
+    let matching = syncFields.filter {
+      changed.contains($0.field.type.identifier)
+        || (gps && $0.field.name == "workouts"
+          && changed.contains(HKSeriesType.workoutRoute().identifier))
+    }
+    // Interval-based destinations must cover all changes since their previous interval.
+    return !matching.isEmpty && (frequency ?? .changes) != .changes ? syncFields : matching
+  }
+
   var endpoint: URL? { URL(string: address, encodingInvalidCharacters: false) }
   var label: String {
     guard let storage else { return endpoint?.host() ?? address }
@@ -114,12 +125,43 @@ final class Upload {
     } else {
       try compression.apply(bytes, to: &request)
     }
+    let size = request.httpBody?.count ?? 0
+    if size >= 512 * 1024, let body = request.httpBody {
+      let file = try ShareFile(ext: "upload")
+      try body.write(to: file.url, options: .completeFileProtection)
+      request.httpBody = nil
+      defer { withExtendedLifetime(file) {} }
+      return try await transmit(request, size: size, file: file.url, probe: probe)
+    }
+    return try await transmit(request, size: size, file: nil, probe: probe)
+  }
+
+  func send(_ object: StorageBatch.Object, from folder: URL) async throws -> Int64 {
+    guard let storage else { throw Issue.invalidServer }
+    let url = folder.appending(path: object.name)
+    let body = try Data(contentsOf: url, options: .alwaysMapped)
+    guard body.count == object.size else { throw Issue.invalidFile }
+    var request = try storage.uploadRequest(base: base, name: object.name, body: body)
+    request.httpBody = nil
+    return try await transmit(request, size: object.size, file: url, probe: false).sentBytes
+  }
+
+  private func transmit(_ original: URLRequest, size: Int, file: URL?, probe: Bool) async throws
+    -> (status: Int, sentBytes: Int64)
+  {
     for attempt in 0...2 {
+      try Task.checkCancellation()
+      var request = original
+      if let file {
+        guard let stream = InputStream(url: file) else { throw Issue.invalidFile }
+        request.httpBodyStream = stream
+        request.setValue(String(size), forHTTPHeaderField: "Content-Length")
+      }
       do {
         let http = try await session.receipt(request)
         let status = http.statusCode
         if Self.accepts(status, storage: storage != nil, strict: strict, probe: probe) {
-          return (status, Int64(request.httpBody?.count ?? 0))
+          return (status, Int64(size))
         }
         guard attempt < 2 && [408, 429, 500, 502, 503, 504].contains(status) else {
           throw Issue.status(status)
@@ -180,12 +222,13 @@ struct Transfer: Codable {
   var canPause = false
   var sentBytes: Int64 = 0
   var isPaused = false
+  var batch: StorageBatch?
 
   var summary: String {
     if let total {
-      return "\(acknowledged.formatted()) of \(total.formatted()) records acknowledged"
+      return "\(acknowledged.formatted()) of \(total.formatted()) records sent"
     }
-    return "\(acknowledged.formatted()) records acknowledged"
+    return "\(acknowledged.formatted()) records sent"
   }
 }
 
@@ -200,6 +243,16 @@ struct Receipt: Codable, Identifiable {
 
 }
 
+@MainActor final class ObserverCompletions {
+  private var callbacks: [() -> Void] = []
+  func append(_ callback: @escaping () -> Void) { callbacks.append(callback) }
+  func finish() {
+    let work = callbacks
+    callbacks.removeAll()
+    work.forEach { $0() }
+  }
+}
+
 @MainActor final class Delivery: ObservableObject {
   @Published private var state = Configuration()
   var destinations: [Destination] { state.destinations }
@@ -210,7 +263,10 @@ struct Receipt: Codable, Identifiable {
   var paused: Set<UUID> { Set(checkpoints.filter { $0.value.isPaused }.keys) }
   private var observers: [HKObserverQuery] = []
   private var observed = Set<HKSampleType>()
-  private var pendingChanges = Set<UUID>()
+  private var changes = Set<String>()
+  private var completions = ObserverCompletions()
+  private var queued = [UUID: Set<String>]()
+  private var draining = false
   private var loaded = false
   private let health = Health.shared
 
@@ -222,6 +278,7 @@ struct Receipt: Codable, Identifiable {
       for item in next.destinations where !item.automatic {
         next.checkpoints[item.id]?.isPaused = true
       }
+      StorageBatch.prune(keeping: Set(next.checkpoints.values.compactMap { $0.batch?.id }))
       state = next
       loaded = true
       watch()
@@ -232,12 +289,19 @@ struct Receipt: Codable, Identifiable {
     guard loaded else { throw Issue.credentials }
     guard jobs[item.id] == nil else { throw Issue.failure("Wait for this sync to finish.") }
     let old = destinations.first { $0.id == item.id }
+    let pending = checkpoints[item.id]?.batch
+    if pending != nil && !remove {
+      throw Issue.failure(
+        "Resume the pending upload before editing this destination, or delete it to discard the batch."
+      )
+    }
     if !remove { _ = try item.request(body: Data()) }
     var next = state
     try next.update(
       item, remove: remove, commit: { try Vault.put($0, "destinations") },
       discard: Vault.remove)
     state = next
+    pending?.remove()
     Vault.remove("transfers")
     Vault.remove("lastSync")
     if let previous = old?.client,
@@ -250,8 +314,9 @@ struct Receipt: Codable, Identifiable {
 
   func finishJob(_ id: UUID) {
     jobs[id] = nil
-    if pendingChanges.remove(id) != nil, let item = destinations.first(where: { $0.id == id }) {
-      Task { await sync(item) }
+    if let more = queued.removeValue(forKey: id) {
+      changes.formUnion(more)
+      scheduleObservers()
     }
   }
 
@@ -347,7 +412,7 @@ struct Receipt: Codable, Identifiable {
     return try NSKeyedUnarchiver.unarchivedObject(ofClass: HKQueryAnchor.self, from: data)
   }
 
-  func sync(_ item: Destination, manual: Bool = false) async {
+  func sync(_ item: Destination, manual: Bool = false, changedTypes: Set<String>? = nil) async {
     guard UIApplication.shared.isProtectedDataAvailable else { return }
     let id = item.id
     guard jobs[id] == nil, checkpoints[id]?.isPaused != true,
@@ -371,6 +436,30 @@ struct Receipt: Codable, Identifiable {
         wantsRoutes
         ? try Vault.read(destination.routeKey, as: PendingRoutes.self) ?? PendingRoutes()
         : PendingRoutes()
+      func deliverStoredBatch() async throws {
+        guard var batch = progress.batch else { return }
+        while batch.next < batch.objects.count {
+          try checkRunning(id)
+          let object = batch.objects[batch.next]
+          progress.sentBytes += try await channel.send(object, from: batch.directory)
+          progress.acknowledged += object.records
+          batch.next += 1
+          progress.batch = batch
+          progress.isPaused = checkpoints[id]?.isPaused == true
+          try checkpoint(id, progress)
+          jobs[id] = progress
+        }
+        if let saved = batch.routes {
+          try Vault.put(saved, destination.routeKey)
+          routes = saved
+        }
+        for (key, bytes) in batch.anchors { try Vault.put(bytes, key) }
+        progress.batch = nil
+        try checkpoint(id, progress)
+        batch.remove()
+        try checkRunning(id)
+      }
+      try await deliverStoredBatch()
       var pending = Page()
       var anchors = [String: HKQueryAnchor]()
       func flush() async throws {
@@ -378,8 +467,40 @@ struct Receipt: Codable, Identifiable {
         let snapshot = pending
         progress.stage = "Sending"
         jobs[id] = progress
-        let packets = try await Task.detached { try snapshot.packets() }.value
+        let encoding = Task.detached { try snapshot.packets() }
+        let packets = try await withTaskCancellationHandler {
+          try await encoding.value
+        } onCancel: {
+          encoding.cancel()
+        }
         try checkRunning(id)
+        if destination.storage != nil {
+          let encoded = try anchors.mapValues {
+            try NSKeyedArchiver.archivedData(withRootObject: $0, requiringSecureCoding: true)
+          }
+          var updated = routes
+          if wantsRoutes { updated.record(snapshot.workouts) }
+          let savedRoutes = wantsRoutes ? updated : nil
+          let staging = Task.detached {
+            try StorageBatch.stage(
+              packets, destination: destination, anchors: encoded, routes: savedRoutes)
+          }
+          let batch = try await withTaskCancellationHandler {
+            try await staging.value
+          } onCancel: {
+            staging.cancel()
+          }
+          progress.batch = batch
+          progress.isPaused = checkpoints[id]?.isPaused == true
+          do { try checkpoint(id, progress) } catch {
+            batch.remove()
+            throw error
+          }
+          try await deliverStoredBatch()
+          pending = Page()
+          anchors.removeAll()
+          return
+        }
         // Finish all fragments of this page before advancing its HealthKit anchors.
         for packet in packets {
           try Task.checkCancellation()
@@ -403,7 +524,8 @@ struct Receipt: Codable, Identifiable {
         }
         try checkRunning(id)
       }
-      let missingRoutes = routes.ids
+      let fields = destination.fieldsToRead(changedTypes)
+      let missingRoutes = fields.contains { $0.field.name == "workouts" } ? routes.ids : []
       if !missingRoutes.isEmpty {
         let recent = try await health.workouts(
           from: max(destination.start(for: .sessions), PendingRoutes.cutoff()), limit: 32)
@@ -417,7 +539,7 @@ struct Receipt: Codable, Identifiable {
           if pending.points >= 12000 { try await flush() }
         }
       }
-      for (field, start) in destination.syncFields {
+      for (field, start) in fields {
         let key = destination.anchorKey(field)
         var anchor = try savedAnchor(key)
         progress.stage = "Reading " + field.name.replacingOccurrences(of: "_", with: " ")
@@ -469,6 +591,40 @@ struct Receipt: Codable, Identifiable {
     }
   }
 
+  // A burst of notifications gets one pass per destination. Never hold HealthKit's
+  // completion across an unbounded backfill. Uncommitted anchors replay on resume.
+  private func scheduleObservers() {
+    guard !draining else { return }
+    draining = true
+    Task {
+      try? await Task.sleep(for: .milliseconds(350))
+      let types = changes
+      let callbacks = completions
+      changes.removeAll()
+      completions = ObserverCompletions()
+      let pass = Task {
+        for item in destinations where item.automatic && !item.fieldsToRead(types).isEmpty {
+          guard !Task.isCancelled else { break }
+          if jobs[item.id] != nil {
+            queued[item.id, default: []].formUnion(types)
+          } else {
+            await sync(item, changedTypes: types)
+          }
+        }
+      }
+      let timeout = Task {
+        do { try await Task.sleep(for: .seconds(15)) } catch { return }
+        pass.cancel()
+        callbacks.finish()
+      }
+      await pass.value
+      timeout.cancel()
+      callbacks.finish()
+      draining = false
+      if !changes.isEmpty { scheduleObservers() }
+    }
+  }
+
   private func watch() {
     let store = health.store
     let prior = observed
@@ -485,19 +641,13 @@ struct Receipt: Codable, Identifiable {
     for type in types {
       let query = HKObserverQuery(sampleType: type, predicate: nil) { [weak self] _, done, error in
         Task { @MainActor in
-          defer { done() }
-          guard let self, error == nil else { return }
-          for target in self.destinations
-          where target.automatic
-            && ((type == routeType && target.gps && target.groups.contains(.sessions))
-              || target.groups.flatMap(\.fields).contains(where: { $0.type == type }))
-          {
-            if self.jobs[target.id] != nil {
-              self.pendingChanges.insert(target.id)
-            } else {
-              await self.sync(target)
-            }
+          guard let self, error == nil else {
+            done()
+            return
           }
+          self.changes.insert(type.identifier)
+          self.completions.append(done)
+          self.scheduleObservers()
         }
       }
       observers.append(query)

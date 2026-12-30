@@ -15,6 +15,26 @@ enum CompressionMode: String, CaseIterable, Codable {
 
     // The packet limit is below both ZIP32 and zlib's 32-bit size limits.
     guard data.count <= 90_000_000 else { throw Issue.tooLarge }
+    if data.count > 512 * 1024 {
+      let result: ShareFile
+      if self == .zip {
+        result = try Storage.archive(data, name: "health.json", password: nil)
+      } else {
+        result = try ShareFile(ext: "gz")
+        guard let stream = gzopen(result.url.path, "wb") else { throw Issue.invalidFile }
+        let written = data.withUnsafeBytes { (bytes: UnsafeRawBufferPointer) in
+          gzwrite(stream, bytes.baseAddress, UInt32(bytes.count))
+        }
+        let closed = gzclose(stream)
+        guard written == data.count, closed == Z_OK else { throw Issue.invalidFile }
+      }
+      let body = try withExtendedLifetime(result) {
+        try Data(contentsOf: result.url, options: .alwaysMapped)
+      }
+      guard body.count <= 90_000_000 else { throw Issue.tooLarge }
+      request.httpBody = body
+      return
+    }
     let failure = Issue.failure("Could not compress this batch.")
     var stream = z_stream()
     // Positive window bits + 16 selects gzip. ZIP members use raw DEFLATE.

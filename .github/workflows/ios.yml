@@ -1,0 +1,17 @@
+name: iOS
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: macos-26
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Test with a disposable iPhone and local HTTPS fixtures
+        run: |
+          xcodebuild -version
+          brew list openssl@3 >/dev/null || brew install openssl@3
+          bash ios/CI/test.sh

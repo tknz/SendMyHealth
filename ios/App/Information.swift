@@ -34,6 +34,10 @@ struct Receipts: View {
   }
 }
 
+enum TipsCatalog {
+  static let ids = ["small", "medium", "large"].map { "nz.kapo.sendmyhealth.tip." + $0 }
+}
+
 struct About: View {
   @State private var tips: [Product] = []
 
@@ -53,7 +57,9 @@ struct About: View {
             }
           }
         }
-        Text("Export workout, nutrition and other Apple Health records from different apps for your own analysis.")
+        Text(
+          "Export workout, nutrition and other Apple Health records from different apps for your own analysis."
+        )
       }
       Section("Privacy") {
         Label(
@@ -65,7 +71,9 @@ struct About: View {
       }
       NavigationLink("Privacy policy") { PrivacyPolicy() }
       Section {
-        Text("I believe you should always have free access to your own health data, whatever app recorded it. You should be able to use it any way you like, including setting up a secure automation that sends it to a destination you choose.")
+        Text(
+          "I believe you should always have free access to your own health data, whatever app recorded it. You should be able to use it any way you like, including setting up a secure automation that sends it to a destination you choose."
+        )
         Text("Inspired by Elijah Murray’s Actually Free Health Data.")
       }
       if !tips.isEmpty {
@@ -73,15 +81,17 @@ struct About: View {
       }
     }.navigationTitle("About")
       .task {
-        tips = (try? await Product.products(
-          for: ["small", "medium", "large"].map { "nz.kapo.sendmyhealth.tip." + $0 }
-        ))?.sorted { $0.price < $1.price } ?? []
+        tips =
+          (try? await Product.products(
+            for: TipsCatalog.ids
+          ))?.sorted { $0.price < $1.price } ?? []
       }
   }
 }
 
 private struct PrivacyPolicy: View {
-  private let paragraphs = (Bundle.main.url(forResource: "PRIVACY", withExtension: "md")
+  private let paragraphs =
+    (Bundle.main.url(forResource: "PRIVACY", withExtension: "md")
     .flatMap { try? String(contentsOf: $0, encoding: .utf8) } ?? "")
     .components(separatedBy: "\n\n").dropFirst()
 

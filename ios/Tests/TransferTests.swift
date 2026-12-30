@@ -236,3 +236,42 @@ final class TransferTests: XCTestCase {
     XCTAssertThrowsError(try file.confirmedOffset(String(size), after: 0))
   }
 }
+
+extension TransferTests {
+  @MainActor func testObserverAcknowledgementOnlyOnce() {
+    let pending = ObserverCompletions()
+    var calls = 0
+    for _ in 0..<50 { pending.append { calls += 1 } }
+    pending.finish()
+    pending.finish()
+    XCTAssertEqual(calls, 50)
+  }
+
+  func testFilteredObserverQueries() {
+    var server = Destination(groups: [.sessions, .pulse, .nutrition])
+    let changed: Set<String> = [Group.pulse.fields[0].type.identifier]
+    XCTAssertEqual(server.fieldsToRead(changed).map { $0.field.name }, ["heart_rate"])
+    server.frequency = .daily
+    XCTAssertEqual(server.fieldsToRead(changed).count, server.syncFields.count)
+    XCTAssertTrue(server.fieldsToRead(["other"]).isEmpty)
+  }
+
+  func testLargeRouteRoundTrip() throws {
+    let points = Array(repeating: Session.exampleRide.track[0], count: 24_003)
+    var item = Session.exampleRide.activity
+    item.route = points
+    let page = Page(workouts: [item, Session.exampleRide.activity])
+    let bytes = try page.json()
+    let json = try XCTUnwrap(JSONSerialization.jsonObject(with: bytes) as? [String: Any])
+    let workouts = try XCTUnwrap(json["workouts"] as? [[String: Any]])
+    XCTAssertEqual(workouts.count, 2)
+    XCTAssertEqual((workouts[0]["route"] as? [Any])?.count, points.count)
+    XCTAssertNil(workouts[1]["route"])
+    XCTAssertLessThanOrEqual(points.count / Health.previewStride(points.count) + 1, 512)
+    for mode in [CompressionMode.zip, .gzip] {
+      var request = URLRequest(url: URL(string: "https://example.org")!)
+      try mode.apply(bytes, to: &request)
+      XCTAssertLessThan(try XCTUnwrap(request.httpBody).count, bytes.count)
+    }
+  }
+}

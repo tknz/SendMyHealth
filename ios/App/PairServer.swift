@@ -89,7 +89,7 @@ struct PairServer: View {
             }
           }
         }
-        .message($error)
+        .message($error, title: "Couldn’t connect to the server")
         .task {
           guard DataScannerViewController.isSupported else { return }
           if await AVCaptureDevice.requestAccess(for: .video) {

@@ -4,6 +4,7 @@ import SwiftUI
 struct Review: View {
   @State var session: Session
   var original: HKWorkout?
+  var hasPreview = false
   @State private var gps = false
   @State private var heart: String?
   @State private var sensors = false
@@ -199,7 +200,7 @@ struct Review: View {
       }
 
       if !delivery.destinations.isEmpty {
-        Section("Send JSON once") {
+        Section("Send workout") {
           ForEach(delivery.destinations) { d in
             Button {
               confirm = d
@@ -235,7 +236,7 @@ struct Review: View {
       do {
         try await Health.shared.request([.sessions, .pulse])
         let updated = try await Health.shared.inspect(
-          original, importing: session, groups: [.pulse], gps: false)
+          original, importing: session, groups: [.pulse], gps: hasPreview)
         guard !Task.isCancelled else { return }
         session = updated
         heart = updated.preferredHeartSource
@@ -250,7 +251,6 @@ struct Review: View {
 
     .onChange(of: gps) { _, on in if !on && format == .gpx { format = preferences.workoutFormat } }
     .onDisappear {
-      operation.task?.cancel()
       options = ShareOptions()
     }
     .safeAreaInset(edge: .bottom) {
@@ -268,7 +268,7 @@ struct Review: View {
           Button {
             createZIP()
           } label: {
-            Text(preferences.requirePassword ? "Create encrypted ZIP" : "Create ZIP")
+            Text(preferences.requirePassword ? "Export encrypted file" : "Export file")
               .fixedSize(horizontal: false, vertical: true).primaryAction()
           }.disabled(first || loading || (preferences.requirePassword && !options.ready))
         }
@@ -294,7 +294,7 @@ struct Review: View {
           + (d.storage?.protectionLabel ?? "The receiver processes the selected records.")
           + (page.points > 0 ? " Includes \(page.points) GPS points." : " GPS excluded."))
     }
-    .message($error)
+    .message($error, title: "Couldn’t finish the workout export")
   }
 
   private func createZIP() {
@@ -342,7 +342,7 @@ struct Review: View {
       do {
         let packets = try await Task.detached { try snapshot.packets() }.value
         try await delivery.sendOnce(d, total: snapshot.count, batches: packets) { $0 }
-        status = "\(d.label) acknowledged \(snapshot.count) records"
+        status = "Sent \(snapshot.count) records to \(d.label)"
       } catch is CancellationError {
         stopped = true
         status = "Stopped. See History for delivery details."

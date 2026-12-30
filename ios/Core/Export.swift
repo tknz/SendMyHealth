@@ -88,14 +88,52 @@ struct Page: Codable {
   }
   var points: Int { workouts.reduce(0) { $0 + ($1.route?.count ?? 0) } }
 
-  func json() throws -> Data {
+  private static func encoder() -> JSONEncoder {
     let encoder = JSONEncoder()
     encoder.outputFormatting = [.sortedKeys, .withoutEscapingSlashes]
     encoder.dateEncodingStrategy = .custom { value, encoder in
       var field = encoder.singleValueContainer()
       try field.encode(value.stamp)
     }
-    return try encoder.encode(self)
+    return encoder
+  }
+
+  func json() throws -> Data {
+    let encoder = Self.encoder()
+    guard points > 12_000 else { return try encoder.encode(self) }
+    // Encode long tracks in slices. Map the completed file privately so the kernel
+    // can evict clean pages rather than keeping a second large heap allocation.
+    let file = try ShareFile(ext: "json")
+    defer { withExtendedLifetime(file) {} }
+    let out = try FileHandle(forWritingTo: file.url)
+    defer { try? out.close() }
+    var envelope = self
+    envelope.workouts = []
+    let header = try encoder.encode(envelope)
+    let suffix = Data("\"workouts\":[]}".utf8)
+    guard header.suffix(suffix.count) == suffix else { throw Issue.invalidFile }
+    try out.write(contentsOf: header.dropLast(2))
+    for (index, item) in workouts.enumerated() {
+      if index > 0 { try out.write(contentsOf: Data(",".utf8)) }
+      var details = item
+      details.route = nil
+      let fields = try encoder.encode(details)
+      guard let route = item.route else {
+        try out.write(contentsOf: fields)
+        continue
+      }
+      try out.write(contentsOf: fields.dropLast())
+      try out.write(contentsOf: Data(",\"route\":[".utf8))
+      for start in stride(from: 0, to: route.count, by: 1024) {
+        try Task.checkCancellation()
+        if start > 0 { try out.write(contentsOf: Data(",".utf8)) }
+        let chunk = try encoder.encode(Array(route[start..<min(start + 1024, route.count)]))
+        try out.write(contentsOf: chunk.dropFirst().dropLast())
+      }
+      try out.write(contentsOf: Data("]}".utf8))
+    }
+    try out.write(contentsOf: Data("]}".utf8))
+    return try Data(contentsOf: file.url, options: .alwaysMapped)
   }
 
   // Split by bytes without splitting one workout's track across conflicting UUIDs.

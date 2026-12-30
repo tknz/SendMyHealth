@@ -1,13 +1,23 @@
 import HealthKit
+import StoreKit
 import SwiftUI
 import UniformTypeIdentifiers
 
 @MainActor final class Launch: NSObject, UIApplicationDelegate {
   let delivery = Delivery()
+  private var purchases: Task<Void, Never>?
   func application(
     _ application: UIApplication,
     didFinishLaunchingWithOptions options: [UIApplication.LaunchOptionsKey: Any]? = nil
   ) -> Bool {
+    purchases = Task {
+      for await update in StoreKit.Transaction.updates {
+        guard case .verified(let tip) = update, TipsCatalog.ids.contains(tip.productID) else {
+          continue
+        }
+        await tip.finish()
+      }
+    }
     delivery.load()
     return true
   }
@@ -56,7 +66,7 @@ struct Shell: View {
         }
       }
     }
-    .message($delivery.notice)
+    .message($delivery.notice, title: "Sync needs attention")
     .overlay {
       if phase != .active {
         Color.canvas.ignoresSafeArea().overlay { Image(systemName: "lock.fill").font(.title) }
@@ -120,7 +130,7 @@ struct Home: View {
       }
     }
     .navigationDestination(isPresented: $preview) { if let imported { Review(session: imported) } }
-    .message($error)
+    .message($error, title: "Couldn’t open workout", retry: { picking = true })
   }
 }
 
@@ -165,6 +175,6 @@ struct WorkoutBrowser: View {
     .navigationTitle("Workouts")
     .task { if list == nil { await find() } }
     .onChange(of: range) { list = nil }
-    .message($error)
+    .message($error, title: "Couldn’t load workouts", retry: { Task { await find() } })
   }
 }

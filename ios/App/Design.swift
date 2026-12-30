@@ -27,13 +27,19 @@ extension View {
     self.font(.headline).padding(.horizontal, 12).frame(maxWidth: .infinity).padding(.vertical, 16)
       .foregroundStyle(Color.white).background(Color.lagoon, in: RoundedRectangle(cornerRadius: 14))
   }
-  func message(_ value: Binding<String?>) -> some View {
+  func message(_ value: Binding<String?>, title: String, retry: (() -> Void)? = nil) -> some View {
     alert(
-      "SendMyHealth",
+      title,
       isPresented: Binding(
         get: { value.wrappedValue != nil }, set: { if !$0 { value.wrappedValue = nil } })
     ) {
-      Button("OK") { value.wrappedValue = nil }
+      if let retry {
+        Button("Try again") {
+          value.wrappedValue = nil
+          retry()
+        }
+      }
+      Button(retry == nil ? "OK" : "Cancel", role: .cancel) { value.wrappedValue = nil }
     } message: {
       Text(value.wrappedValue ?? "")
     }

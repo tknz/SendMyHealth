@@ -82,8 +82,10 @@ struct Servers: View {
         Section {
           scanButton
           DisclosureGroup("Set up manually", isExpanded: $manual) { manualOptions }
+        } header: {
+          Text("Connect a destination")
         } footer: {
-          Text("Connect a server or storage folder for one-time sends and automatic sync.")
+          Text("Send records once or sync automatically with a server or storage folder.")
         }
       }
     }.navigationTitle("Destinations")
@@ -270,7 +272,7 @@ struct EditServer: View {
           dismiss()
         } catch { self.error = error.localizedDescription }
       }
-    }.message($error)
+    }.message($error, title: "Check the destination")
   }
   @ViewBuilder private var webhook: some View {
     Section("Server address") {
@@ -285,9 +287,7 @@ struct EditServer: View {
         LabeledContent(
           "Receipts", value: draft.strictReceipts == true ? "SendMyHealth" : "Standard")
       }
-      if editingSecrets {
-        SecureField("Bearer token (optional)", text: $draft.bearer).privacySensitive()
-      } else if !draft.bearer.isEmpty || !draft.headers.isEmpty {
+      if !draft.bearer.isEmpty || !draft.headers.isEmpty {
         Label("Credentials configured", systemImage: "lock.fill")
       }
     }
@@ -308,6 +308,7 @@ struct EditServer: View {
         editingSecrets = true
       }
     } else {
+      SecureField("Bearer token (optional)", text: $draft.bearer).privacySensitive()
       ForEach($draft.headers) { $header in
         SecureField("Header name", text: $header.name).privacySensitive()
         SecureField(

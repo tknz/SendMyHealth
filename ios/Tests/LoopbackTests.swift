@@ -39,7 +39,7 @@
         XCTFail("An interrupted upload should fail")
       } catch {
         XCTAssertTrue(
-          delivery.history.first?.detail.hasPrefix("4 of 9 records acknowledged") == true)
+          delivery.history.first?.detail.hasPrefix("4 of 9 records sent") == true)
         XCTAssertEqual(delivery.history.first?.failed, true)
         XCTAssertNil(delivery.jobs[server.id])
       }
@@ -156,6 +156,24 @@
             ].contains(e.code), e.localizedDescription)
         }
       }
+    }
+  }
+#endif
+
+#if targetEnvironment(simulator)
+  extension LoopbackTests {
+    func testFileBackedUpload() async throws {
+      try XCTSkipUnless(
+        FileManager.default.fileExists(atPath: folder.appendingPathComponent("client.p12").path))
+      let storage = Storage(kind: .webDAV, user: "fixture", secret: "sample", password: nil)
+      let destination = Destination(
+        address: "https://localhost:41362/batch/", storage: storage, format: .plain)
+      let packet = Packet(data: Data(repeating: 120, count: 1_048_576), records: 1)
+      let batch = try StorageBatch.stage(
+        [packet], destination: destination, anchors: [:], routes: nil)
+      defer { batch.remove() }
+      let sent = try await Upload(destination).send(batch.objects[0], from: batch.directory)
+      XCTAssertEqual(sent, Int64(packet.data.count))
     }
   }
 #endif
